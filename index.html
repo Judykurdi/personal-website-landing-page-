@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="الملف المهني لجودي كردي، طالبة تقنية معلومات مهتمة بالأمن السيبراني.">
+  <title>جودي كردي | طالبة تقنية معلومات</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --clay: #b77466;
+      --cream: #ffe1af;
+      --peach: #e2b59a;
+      --taupe: #957c62;
+      --ink: #302923;
+      --muted: #71665d;
+      --paper: #fffaf4;
+      --white: #fff;
+      --line: #eadfd4;
+      --content: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 6rem;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--taupe);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 3rem));
+      margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgb(149 124 98 / 14%);
+      background: rgb(255 250 244 / 94%);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2.25rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--clay);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(5rem, 11vw, 9.5rem);
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 4rem;
+      left: max(-8rem, calc((100vw - var(--content)) / 2 - 11rem));
+      width: clamp(15rem, 32vw, 27rem);
+      aspect-ratio: 1;
+      border: 1px solid rgb(183 116 102 / 22%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2.5rem rgb(226 181 154 / 10%), 0 0 0 5rem rgb(255 225 175 / 15%);
+      content: "";
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+      align-items: center;
+      gap: clamp(3rem, 8vw, 8rem);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin: 0 0 1.25rem;
+      color: var(--taupe);
+      font-size: 0.87rem;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      width: 1.8rem;
+      height: 2px;
+      background: var(--clay);
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 1.25rem;
+      font-size: clamp(2.6rem, 6.2vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 1.25;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.15rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.35rem;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--clay);
+      color: #241d18;
+    }
+
+    .button-primary:hover {
+      background: var(--peach);
+    }
+
+    .button-secondary {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--taupe);
+      background: var(--white);
+    }
+
+    .profile-card {
+      position: relative;
+      max-width: 360px;
+      margin-inline: auto;
+      padding: 2rem;
+      border: 1px solid rgb(149 124 98 / 22%);
+      background: var(--white);
+      box-shadow: 18px 18px 0 var(--cream);
+    }
+
+    .profile-mark {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      place-items: center;
+      margin-bottom: 2rem;
+      border-radius: 50%;
+      background: #f7e9dc;
+      color: var(--clay);
+    }
+
+    .profile-mark svg {
+      width: 39px;
+      height: 39px;
+    }
+
+    .profile-row + .profile-row {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .profile-label {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .profile-value {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .section {
+      padding-block: clamp(4.5rem, 9vw, 7.5rem);
+    }
+
+    .section-soft {
+      background: #f7eee5;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 0.55rem;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      letter-spacing: -0.04em;
+      line-height: 1.3;
+    }
+
+    .section-intro {
+      max-width: 480px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-copy {
+      max-width: 770px;
+      margin: 0;
+      color: #554a41;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      line-height: 2;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .course-card {
+      display: flex;
+      min-height: 280px;
+      flex-direction: column;
+      padding: clamp(1.4rem, 2.5vw, 2rem);
+      border: 1px solid var(--line);
+      background: var(--white);
+      transition: border-color 180ms ease, transform 180ms ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--peach);
+    }
+
+    .course-number {
+      display: inline-grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      margin-bottom: 1.5rem;
+      border-radius: 50%;
+      background: var(--cream);
+      color: #49362a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .course-card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+    }
+
+    .course-card p {
+      margin-bottom: 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .course-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      align-self: flex-start;
+      margin-top: auto;
+      color: #74463d;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .course-link:hover {
+      color: #53342d;
+    }
+
+    .contact-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      padding: clamp(2rem, 5vw, 4rem);
+      background: var(--cream);
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-panel p {
+      max-width: 520px;
+      margin-bottom: 0;
+      color: #5e5147;
+    }
+
+    .contact-link {
+      flex-shrink: 0;
+      background: var(--clay);
+      color: #241d18;
+    }
+
+    .contact-link:hover {
+      background: var(--peach);
+    }
+
+    .site-footer {
+      padding-block: 1.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(var(--content), calc(100% - 2rem));
+      }
+
+      .header-inner {
+        min-height: 68px;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-block: 0.75rem;
+        gap: 0.45rem 1.5rem;
+      }
+
+      .nav-links {
+        justify-content: center;
+        gap: clamp(0.75rem, 4vw, 1.5rem);
+      }
+
+      .nav-links a {
+        font-size: 0.82rem;
+      }
+
+      .hero {
+        padding-block: 4.5rem 5rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+
+      .profile-card {
+        width: min(100%, 420px);
+        margin-inline: 0 auto;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 2rem;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .course-card {
+        min-height: 240px;
+      }
+
+      .contact-panel {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .brand {
+        font-size: 0.92rem;
+      }
+
+      .nav-links {
+        gap: 0.8rem;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#الرئيسية">جودي كردي</a>
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="#نبذة">نبذة</a></li>
+          <li><a href="#الدورات">الدورات</a></li>
+          <li><a href="#تواصل">تواصل</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="الرئيسية" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">طالبة تقنية معلومات · مهتمة بالأمن السيبراني</p>
+          <h1 id="hero-title">جودي كردي</h1>
+          <p class="hero-copy">طالبة تقنية المعلومات، مهتمة بمجال الأمن السيبراني. أشارك هنا الدورات التي التحقت بها وأرحب بالتواصل المهني.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#تواصل">تواصلي معي</a>
+            <a class="button button-secondary" href="#الدورات">استعرضي الدورات</a>
+          </div>
+        </div>
+
+        <aside class="profile-card" aria-label="مجال الدراسة والاهتمام">
+          <div class="profile-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 5.5 39 11v11.2c0 9.4-6.2 16.3-15 20.3-8.8-4-15-10.9-15-20.3V11l15-5.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M18.5 23.5 22 27l7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">التخصص</span>
+            <p class="profile-value">تقنية المعلومات</p>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">الاهتمام</span>
+            <p class="profile-value">الأمن السيبراني</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="نبذة" aria-labelledby="about-title">
+      <div class="container">
+        <p class="eyebrow">نبذة</p>
+        <h2 id="about-title" class="visually-hidden">نبذة عني</h2>
+        <p class="about-copy">أنا جودي كردي، طالبة تقنية المعلومات ومهتمة بمجال الأمن السيبراني. شاركت في ورشة <span lang="en" dir="ltr">Human Factors: The Ultimate Vulnerability</span>، وتعلمت خلالها عقلية المهاجمين، وكيفية تحليل رسائل التصيد، وأساسيات الاستجابة للحوادث السيبرانية.</p>
+      </div>
+    </section>
+
+    <section class="section" id="الدورات" aria-labelledby="courses-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">التعلّم والتطوير</p>
+            <h2 id="courses-title">الدورات والورشة</h2>
+          </div>
+          <p class="section-intro">أبرز الدورات والورشة التي التحقت بها.</p>
+        </div>
+        <div class="course-grid">
+          <article class="course-card">
+            <span class="course-number" aria-hidden="true">01</span>
+            <h3>مقدمة في الأمن السيبراني</h3>
+            <p>سطر للتعليم الإلكتروني من أكاديمية طويق · 13 أكتوبر 2026</p>
+            <a class="course-link" href="https://core-files.tuwaiq.edu.sa/public/certificates/6962e730-2592-4a56-aacf-c62b0be9fa7c/1791873294_823270b5-392f-4a49-8291-270aee2f2188.png" target="_blank" rel="noopener noreferrer">عرض شهادة الدورة <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="course-card">
+            <span class="course-number" aria-hidden="true">02</span>
+            <h3><span lang="en" dir="ltr">Linux 101</span></h3>
+            <p>سطر للتعليم الإلكتروني من أكاديمية طويق · 17 نوفمبر 2026</p>
+            <a class="course-link" href="https://core-files.tuwaiq.edu.sa/public/certificates/6962e730-2592-4a56-aacf-c62b0be9fa7c/1794910572_c13bf6aa-dfdd-4a50-a0a1-dc7f6675e997.png" target="_blank" rel="noopener noreferrer">عرض شهادة الدورة <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="course-card">
+            <span class="course-number" aria-hidden="true">03</span>
+            <h3><span lang="en" dir="ltr">Human Factors: The Ultimate Vulnerability</span></h3>
+            <p>ورشة تعلّمت فيها عقلية المهاجمين، وتحليل رسائل التصيد، وأساسيات الاستجابة للحوادث السيبرانية.</p>
+            <a class="course-link" href="https://example.com/workshop" target="_blank" rel="noopener noreferrer">رابط الورشة المؤقت <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="تواصل" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">تواصل</p>
+            <h2 id="contact-title">للتواصل المهني</h2>
+            <p>للتواصل مع مسؤولي التوظيف والمختصين في تقنية المعلومات والأمن السيبراني.</p>
+          </div>
+          <a class="button contact-link" href="mailto:joudikurdi513@gmail.com">joudikurdi513@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>جودي كردي · طالبة تقنية معلومات</p>
+      <p>مهتمة بالأمن السيبراني</p>
+    </div>
+  </footer>
+</body>
+</html>

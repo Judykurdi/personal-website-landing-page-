@@ -1,2 +1,11 @@
-# personal-website-landing-page-
-landing page built with GitHub Copilot  
+# جودي كردي — Portfolio
+
+صفحة Portfolio عربية من صفحة واحدة، مبنية بـ HTML وCSS فقط. افتحي `index.html` لمعاينتها.
+
+## النشر على GitHub Pages
+
+1. ارفعي `index.html` و`README.md` إلى جذر مستودع GitHub.
+2. افتحي **Settings → Pages**.
+3. اختاري النشر من الفرع الرئيسي ومن مجلد الجذر (`/root`)، ثم احفظي التغيير.
+
+رابط الورشة مؤقت ويحتاج إلى الاستبدال إذا توفر رابطها.
